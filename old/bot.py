@@ -16,12 +16,14 @@ bot = Bot(BOT_TOKEN)
 dp = Dispatcher()
 
 @dp.message()
-async def hello_handler(message = "hi"):
-    await message.answer("wazzzzaaaaaaap!!!")
-
-@dp.message()
-async def echo_handler(message):
-    await message.answer(message.text)
+async def hello_handler(message):
+    if message.text == 'hi':
+        await message.answer("wazzzzaaaaaaap!!!")
+    else:
+        await message.answer(message.text)
+#@dp.message()
+#async def echo_handler(message):
+#    await message.answer(message.text)
 
 async def main():
     print("Bot starting...")
