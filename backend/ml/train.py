@@ -1,11 +1,3 @@
-import streamlit as st
-import pandas as pd
-import time
-
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, confusion_matrix
-
 import time
 import pickle
 import os
@@ -14,21 +6,18 @@ import pandas as pd
 
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, confusion_matrix
-from sklearn.datasets import load_digits
-
+from sklearn.metrics import accuracy_score
 
 
 def train_model(
         filename: str,
         model_name: str,
         train_size: float,
-        max_iter: int
 ):
     path = os.path.join("data", filename)
     df = pd.read_csv(path)
 
-    target = df.colunms[-1]
+    target = df.columns[-1]
     X = pd.get_dummies(df.drop(columns=[target]), drop_first=True)
     y = df[target]
 
@@ -41,8 +30,10 @@ def train_model(
     model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
 
+    time.sleep(5)
+
     pred = model.predict(X_test)
-    model_score = accuracy_score(y_test, pred)
+    acc = accuracy_score(y_test, pred)
 
     os.makedirs("models", exist_ok=True)
 
