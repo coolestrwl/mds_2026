@@ -18,4 +18,5 @@ name = st.selectbox("Files in data", files) if files else None
 if name:
     st.write(name)
     if name.lower().endswith(".csv"):
+        st.caption("Logistic Regression Model")
         st.dataframe(pd.read_csv(os.path.join("data", name)).head(20))

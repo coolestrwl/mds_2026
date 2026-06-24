@@ -1,0 +1,18 @@
+import sqlite3
+
+conn = sqlite3.connect("models.db")
+conn.execute("""
+CREATE TABLE training_results (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    model_name TEXT NOT NULL,
+    model_type TEXT NOT NULL,
+    accuracy REAL,
+    precision REAL,
+    recall REAL,
+    f1_score REAL,
+    model_path TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+)
+""")
+conn.commit()
+conn.close()

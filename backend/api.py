@@ -19,5 +19,5 @@ def train(req: TrainRequest, background_tasks: BackgroundTasks):
     
     background_tasks.add_task(train_model, req.filename, req.model_name, req.train_size)
     return {
-        "message": "Модель отправлена на обучение"
+        "message": "Модели отправлены на обучение"
     }
